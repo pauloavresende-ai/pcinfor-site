@@ -271,3 +271,10 @@ Material ligado ao site que vive na pasta do projeto (`/mnt/project-files/`), n�
 - O PrestaShop antigo: se for para manter, passa para um subdomínio (ex.: `loja.pcinfor.pt`) ou fica em modo de manutenção.
 - Confirmar com o contabilista se os seminovos estão no regime da margem (afeta o IVA, não o site).
 - Os portes grátis e a campanha Black Friday estão escritos até 31 de dezembro de 2026: em janeiro é preciso rever a faixa, o banner, as páginas e as condições.
+
+## 14. Decoração de Natal
+
+- `natal.js` (ligado no `<head>` de todas as páginas, logo a seguir ao `style.css`) põe a classe `natal` no `<html>` entre 1 de dezembro e 6 de janeiro. Fora dessas datas não faz nada e o site volta ao normal sozinho.
+- Com a classe ativa: faixa do topo vermelha com o selo verde "🎄 Natal" e "preços Black Friday", fio de luzes a piscar por baixo, e neve a cair por cima da página (menos flocos no telemóvel; desligada para quem pediu menos animações no sistema).
+- Os estilos estão em `style.css`, entre `NATAL:INICIO` e `NATAL:FIM`. Para desligar antes do tempo, pôr `NATAL_LIGADO = false` em `natal.js`.
+- Página nova: acrescentar `<script src=".../natal.js"></script>` a seguir ao `style.css`, com o caminho relativo certo.
