@@ -11,11 +11,17 @@
 
   function decorar() {
     /* Faixa do topo: selo "Natal" */
+    var lingua = (document.documentElement.getAttribute('lang') || 'pt').slice(0, 2).toLowerCase();
+    var textos = {
+      pt: ['Natal', 'preços Black Friday'], en: ['Christmas', 'Black Friday prices'],
+      fr: ['Noël', 'prix Black Friday'], es: ['Navidad', 'precios Black Friday'],
+      de: ['Weihnachten', 'Black-Friday-Preise'], zh: ['圣诞', '黑色星期五价格']
+    }[lingua] || ['Natal', 'preços Black Friday'];
     var selos = document.querySelectorAll('.bf .bf-selo');
     for (var i = 0; i < selos.length; i++) {
-      selos[i].textContent = 'Natal';
+      selos[i].textContent = textos[0];
       var forte = selos[i].parentNode.querySelector('strong');
-      if (forte) forte.textContent = 'preços Black Friday';
+      if (forte) forte.textContent = textos[1];
     }
 
     /* Neve (não aparece a quem pediu menos animações) */
