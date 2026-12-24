@@ -12,25 +12,63 @@
 
   var NA_INICIAL = !!document.getElementById('equipamentos') && !!document.querySelector('.categoria');
   var SINONIMOS = {
-    'portateis': 'portatil portateis laptop notebook',
-    'computadores': 'computador computadores pc desktop torre secretaria mini',
-    'all-in-one': 'all in one allinone tudo em um',
-    'apple': 'apple mac imac macbook macos',
-    'monitores': 'monitor monitores ecra ecras',
-    'packs': 'pack packs conjunto monitor'
+    'portateis': 'portatil portateis laptop laptops notebook notebooks ordinateur portable portables computadora portatil 笔记本 笔记本电脑',
+    'computadores': 'computador computadores pc desktop torre secretaria mini computer computers ordinateur ordinateurs bureau ordenador ordenadores rechner 电脑 台式机 主机',
+    'all-in-one': 'all in one allinone tudo em um tout en un todo en uno 一体机',
+    'apple': 'apple mac imac macbook macos 苹果',
+    'monitores': 'monitor monitores ecra ecras monitors screen screens ecran ecrans moniteur moniteurs pantalla pantallas bildschirm bildschirme 显示器 屏幕',
+    'packs': 'pack packs conjunto monitor bundle bundles lot paquete paket set 套装 套餐'
   };
+
+  /* Textos da pesquisa nas línguas do site (a língua vem do <html lang>) */
+  var LINGUA = (document.documentElement.getAttribute('lang') || 'pt').slice(0, 2).toLowerCase();
+  var TEXTOS = {
+    pt: { naoEnc: 'Não encontrámos', pergunte: 'Pergunte no WhatsApp', procuro: 'Olá! Procuro: {q}. Têm disponível?',
+          pack: 'Pack computador + monitor', verN: 'Ver os {n} resultados →', verPag: 'Ver resultados na página →',
+          um: 'artigo encontrado', varios: 'artigos encontrados', para: 'para', verTodos: 'Ver todos os artigos',
+          experimente: 'Experimente outra palavra (marca, modelo, i5, 16GB, 24″) ou pergunte-nos: podemos ter ou encomendar.',
+          perguntar: 'Perguntar no WhatsApp', aspas: ['«', '»'] },
+    en: { naoEnc: 'No results for', pergunte: 'Ask on WhatsApp', procuro: 'Hello! I am looking for: {q}. Do you have it available?',
+          pack: 'Computer + monitor bundle', verN: 'See all {n} results →', verPag: 'See results on the page →',
+          um: 'item found', varios: 'items found', para: 'for', verTodos: 'See all items',
+          experimente: 'Try another word (brand, model, i5, 16GB, 24″) or ask us: we may have it or be able to order it.',
+          perguntar: 'Ask on WhatsApp', aspas: ['“', '”'] },
+    fr: { naoEnc: 'Aucun résultat pour', pergunte: 'Demandez sur WhatsApp', procuro: 'Bonjour ! Je cherche : {q}. Est-ce disponible ?',
+          pack: 'Pack ordinateur + écran', verN: 'Voir les {n} résultats →', verPag: 'Voir les résultats sur la page →',
+          um: 'article trouvé', varios: 'articles trouvés', para: 'pour', verTodos: 'Voir tous les articles',
+          experimente: 'Essayez un autre mot (marque, modèle, i5, 16GB, 24″) ou demandez-nous : nous pouvons l’avoir ou le commander.',
+          perguntar: 'Demander sur WhatsApp', aspas: ['« ', ' »'] },
+    es: { naoEnc: 'No hemos encontrado', pergunte: 'Pregunte por WhatsApp', procuro: '¡Hola! Busco: {q}. ¿Lo tienen disponible?',
+          pack: 'Pack ordenador + monitor', verN: 'Ver los {n} resultados →', verPag: 'Ver resultados en la página →',
+          um: 'artículo encontrado', varios: 'artículos encontrados', para: 'para', verTodos: 'Ver todos los artículos',
+          experimente: 'Pruebe con otra palabra (marca, modelo, i5, 16GB, 24″) o pregúntenos: podemos tenerlo o pedirlo.',
+          perguntar: 'Preguntar por WhatsApp', aspas: ['«', '»'] },
+    de: { naoEnc: 'Keine Treffer für', pergunte: 'Per WhatsApp fragen', procuro: 'Hallo! Ich suche: {q}. Ist das verfügbar?',
+          pack: 'Set Computer + Monitor', verN: 'Alle {n} Ergebnisse ansehen →', verPag: 'Ergebnisse auf der Seite ansehen →',
+          um: 'Artikel gefunden', varios: 'Artikel gefunden', para: 'für', verTodos: 'Alle Artikel ansehen',
+          experimente: 'Versuchen Sie ein anderes Wort (Marke, Modell, i5, 16GB, 24″) oder fragen Sie uns: Wir haben es vielleicht oder können es bestellen.',
+          perguntar: 'Per WhatsApp fragen', aspas: ['„', '“'] },
+    zh: { naoEnc: '没有找到', pergunte: '通过 WhatsApp 咨询', procuro: '您好！我想找：{q}。请问有货吗？',
+          pack: '电脑 + 显示器套装', verN: '查看全部 {n} 个结果 →', verPag: '在页面上查看结果 →',
+          um: '件商品', varios: '件商品', para: '搜索', verTodos: '查看全部商品',
+          experimente: '请换一个词试试（品牌、型号、i5、16GB、24″），或直接问我们：可能有货或可以订购。',
+          perguntar: '通过 WhatsApp 咨询', aspas: ['“', '”'] }
+  };
+  var T = TEXTOS[LINGUA] || TEXTOS.pt;
+  function aspas(s) { return T.aspas[0] + s + T.aspas[1]; }
+  function linkWhats(q) { return 'https://wa.me/351963401241?text=' + encodeURIComponent(T.procuro.replace('{q}', q)); }
 
   function norm(s) {
     return (s || '').toLowerCase()
       .normalize('NFD').replace(/[̀-ͯ]/g, '')
-      .replace(/[^a-z0-9.,+]+/g, ' ')
+      .replace(/[^a-z0-9.,+\u3400-\u9fff]+/g, ' ')
       .replace(/\s+/g, ' ').trim();
   }
   function palavras(q) {
-    return norm(q).split(' ').filter(function (p) { return p && p !== 'de' && p !== 'e' && p !== 'com'; });
+    return norm(q).split(' ').filter(function (p) { return p && !/^(de|e|com|and|with|the|et|avec|le|la|les|y|con|el|und|mit|der|die|das)$/.test(p); });
   }
   function querPacks(ps) {
-    return ps.some(function (p) { return p === 'pack' || p === 'packs' || p === 'conjunto'; });
+    return ps.some(function (p) { return /^(pack|packs|conjunto|bundle|bundles|lot|paquete|paket|set|套装|套餐)$/.test(p); });
   }
 
   /* ---------- Ler os artigos de um documento ---------- */
@@ -196,17 +234,16 @@
         if (!res.length) {
           var vazio = document.createElement('p');
           vazio.className = 'sug-vazio';
-          vazio.innerHTML = 'Não encontrámos «' + esc(q) + '». <a href="https://wa.me/351963401241?text=' +
-            encodeURIComponent('Olá! Procuro: ' + q + '. Têm disponível?') + '" target="_blank" rel="noopener">Pergunte no WhatsApp</a>';
+          vazio.innerHTML = T.naoEnc + ' ' + aspas(esc(q)) + '. <a href="' + esc(linkWhats(q)) + '" target="_blank" rel="noopener">' + T.pergunte + '</a>';
           caixa.appendChild(vazio);
         }
         res.slice(0, MAX_SUGESTOES).forEach(function (it) {
           linha('sug', (it.img ? '<img src="' + esc(it.img) + '" alt="" width="56" height="42" loading="lazy">' : '<span></span>') +
-            '<span class="sug-nome">' + esc(it.nome) + '<small>' + esc(it.pack ? 'Pack computador + monitor' : it.catNome) + '</small></span>' +
+            '<span class="sug-nome">' + esc(it.nome) + '<small>' + esc(it.pack ? T.pack : it.catNome) + '</small></span>' +
             '<b class="sug-preco">' + esc(it.preco) + '</b>', it.href);
         });
         if (res.length) {
-          linha('sug-todos', res.length > MAX_SUGESTOES ? 'Ver os ' + res.length + ' resultados →' : 'Ver resultados na página →', urlResultados(form, q));
+          linha('sug-todos', res.length > MAX_SUGESTOES ? T.verN.replace('{n}', res.length) : T.verPag, urlResultados(form, q));
         }
         opcoes = Array.prototype.slice.call(caixa.querySelectorAll('[role="option"]'));
         caixa.hidden = false; ativo = -1;
@@ -289,14 +326,14 @@
       });
     }
     var n = res.length;
-    var wa = 'https://wa.me/351963401241?text=' + encodeURIComponent('Olá! Procuro: ' + q + '. Têm disponível?');
+    var wa = esc(linkWhats(q));
     var t = document.createElement('span'); t.textContent = q; var qs = t.innerHTML;
     aviso.innerHTML = n
-      ? '<p><strong>' + n + (n === 1 ? ' artigo encontrado' : ' artigos encontrados') + '</strong> para «' + qs + '».</p>' +
-        '<a class="btn btn-whats btn-pequeno js-limpar" href="#equipamentos">Ver todos os artigos</a>'
-      : '<p><strong>Não encontrámos «' + qs + '».</strong> Experimente outra palavra (marca, modelo, i5, 16GB, 24″) ou pergunte-nos: podemos ter ou encomendar.</p>' +
-        '<span class="pesquisa-resultado-botoes"><a class="btn btn-whats btn-pequeno" href="' + wa + '" target="_blank" rel="noopener">Perguntar no WhatsApp</a>' +
-        '<a class="btn btn-whats btn-pequeno js-limpar" href="#equipamentos">Ver todos os artigos</a></span>';
+      ? '<p><strong>' + n + ' ' + (n === 1 ? T.um : T.varios) + '</strong> ' + T.para + ' ' + aspas(qs) + '.</p>' +
+        '<a class="btn btn-whats btn-pequeno js-limpar" href="#equipamentos">' + T.verTodos + '</a>'
+      : '<p><strong>' + T.naoEnc + ' ' + aspas(qs) + '.</strong> ' + T.experimente + '</p>' +
+        '<span class="pesquisa-resultado-botoes"><a class="btn btn-whats btn-pequeno" href="' + wa + '" target="_blank" rel="noopener">' + T.perguntar + '</a>' +
+        '<a class="btn btn-whats btn-pequeno js-limpar" href="#equipamentos">' + T.verTodos + '</a></span>';
     aviso.hidden = false;
     if (rolar) aviso.scrollIntoView();
   }
