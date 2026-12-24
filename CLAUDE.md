@@ -26,6 +26,7 @@ Contexto completo do site (como foi feito, estrutura, funcionalidades, preços, 
 - Packs: blocos entre `<!-- PACK-...:INICIO -->` e `<!-- PACK-...:FIM -->`; depois de mexer, correr `tools/gerar_imagens_packs.py`, `tools/ligar_imagens_packs.py` e `tools/botao_pack_cartoes.py`.
 - Verificar sempre com capturas em computador e telemóvel antes do merge.
 - Ao lançar ou retirar equipamentos, atualizar a lista de endereços no README.
+- O site tem versões em `en/ fr/ es/ de/ zh/`, geradas a partir do português: nunca as editar à mão. Depois de qualquer mudança nas páginas, correr `python3 tools/traduzir_site.py`, traduzir as frases novas e correr até dar 0 por traduzir (README, secção 15).
 
 ## Segurança
 

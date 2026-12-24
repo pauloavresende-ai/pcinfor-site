@@ -19,6 +19,8 @@ Este ficheiro é o contexto do site: como foi feito, como está organizado e tud
 11. [Equipamentos e endereços fixos](#11-equipamentos-e-endereços-fixos)
 12. [Fora do repositório](#12-fora-do-repositório)
 13. [Pontos em aberto](#13-pontos-em-aberto)
+14. [Decoração de Natal](#14-decoração-de-natal)
+15. [Versões noutras línguas](#15-versões-noutras-línguas)
 
 ---
 
@@ -201,8 +203,9 @@ O processo completo está na skill `lancar-equipamento-pcinfor`. Em resumo:
 5. **Cartão** na categoria certa da página inicial, por ordem de preço, contadores atualizados (botão e "N disponíveis"), e o selo "Últimas unidades" se o stock for até 10.
 6. **Packs** com cada monitor (ou cada computador, se for monitor), imagens com os scripts de `tools/`, e `botao_pack_cartoes.py`.
 7. **README**: acrescentar o endereço à lista da secção 11.
-8. **Verificar** com capturas em computador e telemóvel, sem scroll horizontal.
-9. **PR** para `main` (depois de juntar o `main` mais recente e manter todos os cartões), merge e confirmar que a página abre em `https://www.pcinfor.pt/equipamentos/<slug>/`. Copiar os ficheiros alterados para `/mnt/project-files/website-pcinfor/`.
+8. **Traduções**: correr `python3 tools/traduzir_site.py`, traduzir as frases novas (secção 15) e correr outra vez até dizer 0 frases por traduzir nas 5 línguas.
+9. **Verificar** com capturas em computador e telemóvel, sem scroll horizontal.
+10. **PR** para `main` (depois de juntar o `main` mais recente e manter todos os cartões), merge e confirmar que a página abre em `https://www.pcinfor.pt/equipamentos/<slug>/`. Copiar os ficheiros alterados para `/mnt/project-files/website-pcinfor/`.
 
 ## 11. Equipamentos e endereços fixos
 
@@ -278,3 +281,17 @@ Material ligado ao site que vive na pasta do projeto (`/mnt/project-files/`), n�
 - Com a classe ativa: faixa do topo vermelha com o selo verde "🎄 Natal" e "preços Black Friday", fio de luzes a piscar por baixo, e neve a cair por cima da página (menos flocos no telemóvel; desligada para quem pediu menos animações no sistema).
 - Os estilos estão em `style.css`, entre `NATAL:INICIO` e `NATAL:FIM`. Para desligar antes do tempo, pôr `NATAL_LIGADO = false` em `natal.js`.
 - Página nova: acrescentar `<script src=".../natal.js"></script>` a seguir ao `style.css`, com o caminho relativo certo.
+
+## 15. Versões noutras línguas
+
+O site existe em português (o original, na raiz) e em inglês (`/en/`), francês (`/fr/`), espanhol (`/es/`), alemão (`/de/`) e chinês simplificado (`/zh/`). Os endereços são iguais com a língua à frente, por exemplo `https://www.pcinfor.pt/en/equipamentos/<slug>/`. Os endereços portugueses (os dos QR codes) não mudam.
+
+- **Nunca editar à mão** as pastas `en/ fr/ es/ de/ zh/`: são geradas a partir das páginas portuguesas por `tools/traduzir_site.py`. Muda-se sempre o português e corre-se o script.
+- `python3 tools/traduzir_site.py` atualiza o seletor de língua (globo no menu, entre `LINGUAS:INICIO` e `LINGUAS:FIM`) e as ligações `hreflang` (entre `HREFLANG:INICIO` e `HREFLANG:FIM`) em todas as páginas, gera as 5 versões e diz quantas frases faltam traduzir em cada língua. Frase sem tradução aparece em português.
+- `python3 tools/traduzir_site.py --em-falta` escreve `tools/traducoes/em-falta.json` (por língua: id → frase em português). Traduz-se para um ficheiro com uma linha por frase, `<id> <tradução>`, e importa-se com `python3 tools/traduzir_site.py --importar en ficheiro.txt` (o mesmo para `fr`, `es`, `de`, `zh`). Depois corre-se o script sem opções.
+- Nas frases, `<1>…</1>` são ligações ou negritos e `[1]`, `[2]` são números e preços: a tradução tem de ter as mesmas marcas (o importador recusa se faltar alguma). Assim, mudar só um preço não obriga a traduzir de novo.
+- As traduções estão em `tools/traducoes/<língua>.json`; `pt.json` é a lista das frases portuguesas e `iguais.json` as que ficam iguais em todas as línguas (nomes de modelos, medidas).
+- Termos fixos: "Seminovo · Grade A" = pre-owned Grade A / d'occasion Grade A / seminuevo Grado A / gebraucht Grade A / 二手 A 级成色; "Testado e com garantia" = Tested and under warranty / Testé et garanti / Probado y con garantía / Geprüft und mit Garantie / 已测试，提供保修; Packs = Bundles (EN), Sets (DE), 套装 (ZH). Telefones com +351 à frente.
+- A pesquisa (`pesquisa.js`) e a decoração de Natal (`natal.js`) leem a língua do `<html lang>` e mostram os textos nessa língua. A pesquisa usa os cartões da página inicial da mesma língua.
+- As condições de venda e a política de privacidade traduzidas têm um aviso: em caso de diferença vale a versão portuguesa.
+- O que fica em português: o vídeo do banner da página inicial (tem texto na imagem) e o teclado dos portáteis. O pagamento no Stripe aparece na língua do browser do cliente.
