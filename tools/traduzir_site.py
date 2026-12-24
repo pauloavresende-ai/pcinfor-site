@@ -51,6 +51,15 @@ OUTRAS = [l[0] for l in LINGUAS[1:]]
 ROTULO_SELETOR = {'pt': 'Língua', 'en': 'Language', 'fr': 'Langue', 'es': 'Idioma',
                   'de': 'Sprache', 'zh': '语言'}
 
+PAGINAS_LEGAIS = {'condicoes/index.html', 'privacidade/index.html'}
+AVISO_LEGAL = {
+    'en': 'This translation is for information only. If there is any difference, the <a href="{url}" lang="pt-PT">Portuguese version</a> prevails.',
+    'fr': 'Cette traduction est fournie à titre informatif. En cas de divergence, la <a href="{url}" lang="pt-PT">version portugaise</a> fait foi.',
+    'es': 'Esta traducción es solo informativa. En caso de diferencia, prevalece la <a href="{url}" lang="pt-PT">versión en portugués</a>.',
+    'de': 'Diese Übersetzung dient nur zur Information. Bei Abweichungen gilt die <a href="{url}" lang="pt-PT">portugiesische Fassung</a>.',
+    'zh': '本译文仅供参考。如有出入，以<a href="{url}" lang="pt-PT">葡萄牙语版本</a>为准。',
+}
+
 IGNORAR_PASTAS = {'.git', 'assinatura', 'tools', 'img', 'fonts', 'video', 'capturas'} | set(OUTRAS)
 
 INLINE = {'a', 'strong', 'b', 'em', 'i', 's', 'u', 'sup', 'sub', 'abbr', 'mark', 'time', 'label', 'br', 'wbr'}
@@ -467,6 +476,12 @@ def traduzir_pagina(html, pagina, codigo, trad, iguais, falta, usados):
             saida.append(toks[i].raw)
             i += 1
     html = ''.join(saida)
+
+    # nas páginas legais, avisar que a versão em português é a que vale
+    if pagina in PAGINAS_LEGAIS:
+        aviso = ('<p class="aviso-lingua">' + AVISO_LEGAL[codigo].format(
+            url='../../' + pagina.rsplit('/', 1)[0] + '/') + '</p>')
+        html = re.sub(r'(<p class="atualizado">.*?</p>)', lambda m: m.group(1) + '\n' + aviso, html, count=1, flags=re.S)
 
     # canonical da página traduzida
     html = re.sub(r'(<link rel="canonical" href=")' + re.escape(SITE),
