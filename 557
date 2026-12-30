@@ -1,0 +1,106 @@
+{
+ "lenovo-thinkcentre-m700-tiny": {
+  "preco": 99,
+  "referencia": 109
+ },
+ "hp-prodesk-400-g4-sff": {
+  "preco": 195,
+  "referencia": 199
+ },
+ "hp-prodesk-400-g4-mini": {
+  "preco": 215,
+  "referencia": 229
+ },
+ "dell-optiplex-3070-micro": {
+  "preco": 339,
+  "referencia": 365
+ },
+ "hp-prodesk-400-g6-mini": {
+  "preco": 359,
+  "referencia": 385
+ },
+ "hp-prodesk-400-g6-mini-16gb": {
+  "preco": 405,
+  "referencia": 435
+ },
+ "hp-z2-g5-sff": {
+  "preco": 459,
+  "referencia": 469
+ },
+ "hp-prodesk-600-g6-tower": {
+  "preco": 519,
+  "referencia": 559
+ },
+ "lenovo-thinkstation-p520": {
+  "preco": 579,
+  "referencia": 625
+ },
+ "lenovo-thinkstation-p520-gtx1080": {
+  "preco": 599,
+  "referencia": 645
+ },
+ "hp-z2-g5-tower-m4000": {
+  "preco": 759,
+  "referencia": 815
+ },
+ "hp-z4-g4-rtx4000": {
+  "preco": 1149,
+  "referencia": 1245
+ },
+ "hp-z4-g4-i9-rtx4000": {
+  "preco": 1375,
+  "referencia": 1485
+ },
+ "hp-elitedisplay-e23-g4": {
+  "preco": 119,
+  "referencia": 129
+ },
+ "hp-elitedisplay-e243m": {
+  "preco": 129,
+  "referencia": 139
+ },
+ "hp-elitedisplay-e243d": {
+  "preco": 145,
+  "referencia": 155
+ },
+ "hp-elitedisplay-e27q-g4": {
+  "preco": 215,
+  "referencia": 229
+ },
+ "hp-elitedisplay-e27d-g4": {
+  "preco": 239,
+  "referencia": 255
+ },
+ "dell-c3422we-34": {
+  "preco": 429,
+  "referencia": 459
+ },
+ "lg-32up550-w": {
+  "preco": 275,
+  "referencia": 295
+ },
+ "lenovo-thinkvision-t32p-20": {
+  "preco": 339,
+  "referencia": 369
+ },
+ "hp-elitebook-840-g7": {
+  "preco": 405,
+  "referencia": 435
+ },
+ "hp-elitebook-840-g7-i7": {
+  "preco": 519,
+  "referencia": 555
+ },
+ "hp-elitebook-650-g9": {
+  "preco": 695,
+  "referencia": 745
+ },
+ "hp-elitebook-640-g11": {
+  "preco": 919,
+  "referencia": 995
+ },
+ "hp-z2-mini-g9-z32-bundle": {
+  "preco": 2649,
+  "referencia": 2859
+ }
+}
