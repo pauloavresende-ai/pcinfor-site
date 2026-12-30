@@ -212,6 +212,7 @@ Cada equipamento é uma pasta em `equipamentos/<slug>/`. O endereço fica fixo, 
 - HP EliteBook 840 G7: `https://www.pcinfor.pt/equipamentos/hp-elitebook-840-g7/`
 - HP EliteBook 840 G7 i7: `https://www.pcinfor.pt/equipamentos/hp-elitebook-840-g7-i7/`
 - HP EliteBook 650 G9: `https://www.pcinfor.pt/equipamentos/hp-elitebook-650-g9/`
+- HP EliteBook 850 G8: `https://www.pcinfor.pt/equipamentos/hp-elitebook-850-g8/`
 - HP EliteBook 640 G11: `https://www.pcinfor.pt/equipamentos/hp-elitebook-640-g11/`
 - HP EliteBook 1040 G8 x360: `https://www.pcinfor.pt/equipamentos/hp-elitebook-1040-g8-x360/`
 - HP ZBook Fury 16 G9: `https://www.pcinfor.pt/equipamentos/hp-zbook-fury-16-g9/`
