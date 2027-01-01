@@ -34,6 +34,7 @@ Cronologia (do histórico git):
 | 15 a 17/11 | Ficheiro `CNAME` (`www.pcinfor.pt`). Pagamento sempre online antes do levantamento ou envio; WhatsApp só para dúvidas, a compra é sempre pelo site. |
 | 18/11 | Lenovo ThinkCentre M700 Tiny (primeiro equipamento lançado com PR, #2). |
 | 19/11 | Dia principal (cerca de 170 commits, PRs #4 a #58): divisão em categorias (Portáteis, Computadores, Monitores, depois Packs e All-in-One); dezenas de equipamentos lançados; 8 monitores com um pack para cada computador; imagens combinadas dos packs; nova margem por escalões (14 equipamentos e 78 packs repreçados, links Stripe novos); barra de categorias fixa no cabeçalho de todas as páginas; PVP de referência riscado, oferta de teclado e rato nos packs e botão "Leve em conjunto"; banner Black Friday em vídeo; packs todos no mesmo formato resumido; ordenação por preço e destaque "Packs desde"; botão "Pack c/ monitor desde X€" nos cartões; selo "Últimas unidades"; assinatura de email PCinfor alojada no site (#58). |
+| 01/01/2027 | Campanha de janeiro "Ano Novo 2027": sai a Black Friday e o Natal (`NATAL_LIGADO = false`). Faixa "Ano Novo · comece 2027 bem equipado", banner "A sua resolução para 2027 já tem preço.", selo "Preço Ano Novo" em todos os preços, vídeo novo `video/ano-novo-destaques.mp4`, portes grátis até 31 de janeiro. Preços iguais. |
 
 ## 2. Arquitetura e publicação
 
@@ -77,7 +78,7 @@ Por ordem:
 1. **Faixa Black Friday** (`.bf`) no topo: "Black Friday todos os dias · Portes grátis no continente · Portáteis desde 379€ · Ver preços".
 2. **Cabeçalho** (`header.topo`): logótipo, links Serviços e Contactos, WhatsApp 963 401 241, e a **barra de categorias** `nav.cat-topo` (Portáteis, Computadores, All-in-One, Apple, Monitores, Packs), fixa no topo.
 3. **Hero dos packs** (`.hero-packs`): "Packs completos desde 228€", selo "Teclado e rato de oferta em todos os packs", foto do pack mais barato (Lenovo M700 Tiny + HP E23 G4) e botões "Ver todos os packs" e WhatsApp.
-4. **Banner Black Friday** (`.banner-bf`): "Não esperamos por novembro. Os nossos preços já são de Black Friday.", envio grátis até 31 de dezembro, atalhos para as categorias e o **vídeo** `video/black-friday-destaques.mp4` (sem som, em loop; um pequeno script volta a pô-lo a tocar se parar ou se a página voltar a ficar visível).
+4. **Banner Ano Novo 2027** (`.banner-bf`, desde 1/1/2027; antes era Black Friday): "A sua resolução para 2027 já tem preço. Trabalhe melhor, gaste menos.", envio grátis durante janeiro, atalhos para as categorias e o **vídeo** `video/ano-novo-destaques.mp4` (sem som, em loop; um pequeno script volta a pô-lo a tocar se parar ou se a página voltar a ficar visível).
 5. **Equipamentos** (`#equipamentos`): botões de categoria com contadores (`nav.categorias`) e um bloco por categoria (`<div class="categoria" id="...">`) com título, "N disponíveis", frase e a lista de cartões.
 6. **Serviços** (`#servicos`): Assistência técnica, Tinteiros e toners, Venda e consultoria, cada um com link para o WhatsApp com mensagem pré-preenchida.
 7. **Como comprar**: 3 passos (ver o equipamento no site, na montra pelo QR ou nos anúncios; pagar online ou perguntar no WhatsApp; levantar na loja ou receber em casa).
@@ -89,7 +90,7 @@ Por ordem:
 Todas seguem o mesmo molde (copiado de um equipamento parecido):
 
 - `<body class="com-barra">`, a mesma faixa Black Friday, o cabeçalho com menu da página (Destaques, Especificações, Encomendar) e a barra `cat-topo` com a categoria do equipamento marcada (`class="atual" aria-current="true"`).
-- **Hero**: etiquetas ("Seminovo · Grade A", "Testado e com garantia" e, se for o caso, "Últimas unidades"), título, descrição curta, cartão de preço (Preço Black Friday, PVP de referência riscado, IVA incluído), botões Comprar e "Dúvidas? WhatsApp", botão **"Leve em conjunto com monitor desde X€"** (`.btn-conjunto`, salta para o pack mais barato) e nota sobre pagamento e envio.
+- **Hero**: etiquetas ("Seminovo · Grade A", "Testado e com garantia" e, se for o caso, "Últimas unidades"), título, descrição curta, cartão de preço (selo da campanha, "Preço Ano Novo" em janeiro, PVP de referência riscado, IVA incluído), botões Comprar e "Dúvidas? WhatsApp", botão **"Leve em conjunto com monitor desde X€"** (`.btn-conjunto`, salta para o pack mais barato) e nota sobre pagamento e envio.
 - Secções de argumentos (3 cartões numerados), "No dia a dia", **ficha técnica** (`#especificacoes`, tabela `.specs` com garantia, referência, condição e preço) e nota de upgrades sob consulta.
 - **Caixas de pack** (só computadores): uma por monitor, entre comentários `<!-- PACK-...:INICIO -->` e `<!-- PACK-...:FIM -->` (ver secção 8).
 - **Encomendar** (`#encomendar`): chamada final com Comprar e WhatsApp.
@@ -111,15 +112,15 @@ Nas páginas dos **monitores**, o botão diz "Leve em conjunto com computador de
 - **Categorias**: Portáteis, Computadores (mini PC e secretária), All-in-One (computador e ecrã numa peça, sem packs com monitor), Apple (equipamentos Apple, sem packs com monitor), Monitores e Packs. Cada uma com bloco próprio na página inicial, contador no botão e "N disponíveis", e endereço curto.
 - **Pesquisa de artigos** (`form.pesquisa` em `header.topo`, todas as páginas, com `pesquisa.js`): caixa "Pesquisar artigo, marca ou modelo" ao lado do logótipo no computador e numa linha própria por baixo do logótipo no telemóvel. Ao escrever mostra até 6 sugestões (foto, nome, categoria e preço) e Enter abre a página inicial só com os artigos encontrados (`index.html?q=...#equipamentos`), com "Ver todos os artigos" e, se não houver nada, "Perguntar no WhatsApp". Lê os cartões de `index.html` (nas outras páginas vai buscá-lo quando o cliente toca na caixa), por isso **não há índice para manter**: um cartão novo fica logo pesquisável. Aceita sem acentos (`portatil`), números como palavra inteira (`24` encontra os 24″ e não 249€) e `16gb` ou `16 gb`. Os packs só aparecem quando se escreve "pack" ou quando não há artigo com aquele nome. Sem JavaScript, o formulário leva à página inicial.
 - **Barra de categorias em todas as páginas** (`nav.cat-topo` dentro de `header.topo`), com a categoria atual marcada. Testada sem scroll horizontal entre 320 e 480 px (regras próprias a 480 e 370 px no CSS).
-- **Cartões de produto** (`article.produto-destaque`): foto, etiquetas, 3 pontos, PVP de referência riscado e Preço Black Friday, botões **Comprar XXX€** (link Stripe direto) e **Dúvidas** (WhatsApp com o nome do equipamento na mensagem), e "Ver fotos e características completas".
+- **Cartões de produto** (`article.produto-destaque`): foto, etiquetas, 3 pontos, PVP de referência riscado e o preço com o selo da campanha, botões **Comprar XXX€** (link Stripe direto) e **Dúvidas** (WhatsApp com o nome do equipamento na mensagem), e "Ver fotos e características completas".
 - **Ordenação por preço**: dentro de cada categoria os cartões estão do mais barato para o mais caro; os packs também, dentro de cada monitor.
 - **Botão "Pack c/ monitor desde X€"** (`.btn-pack`) nos cartões de computadores, gerado por `tools/botao_pack_cartoes.py`.
 - **Botão "Leve em conjunto"** (`.btn-conjunto`) junto ao preço nas páginas de computadores e monitores.
-- **Preços Black Friday**: preço de venda com "Preço Black Friday" e o "PVP de referência" riscado ao lado, em todos os artigos e packs (regra na secção 6).
+- **Preço da campanha**: preço de venda com o selo da campanha ("Preço Ano Novo" em janeiro de 2027; antes "Preço Black Friday") e o "PVP de referência" riscado ao lado, em todos os artigos e packs (regra na secção 6).
 - **Destaque dos packs**: hero "Packs completos desde 228€" na página inicial, selo "Teclado e rato de oferta" (`.oferta-pack`) em todas as caixas e listas de packs.
 - **Selo "Últimas unidades"** (`span.etiqueta.ultimas-unidades`) quando o stock do fornecedor é de 10 unidades ou menos, no cartão e na página.
-- **Banner e faixa Black Friday** em todas as páginas; vídeo dos destaques no banner da página inicial.
-- **Portes grátis** para Portugal continental até 31 de dezembro, em destaque na faixa, no banner, nas páginas e nas condições.
+- **Faixa da campanha** em todas as páginas (janeiro de 2027: selo "Ano Novo" e "comece 2027 bem equipado") e banner na página inicial; vídeo dos destaques no banner da página inicial.
+- **Portes grátis** para Portugal continental até 31 de janeiro de 2027, em destaque na faixa, no banner, nas páginas e nas condições.
 - **Compra sempre online** (Stripe); o WhatsApp é só para dúvidas.
 - **Endereços fixos por equipamento** para os QR codes da montra e dos vídeos; endereços antigos redirecionam (ex.: `pack-dell-34`).
 - **Variantes ligadas entre si**: o mesmo modelo com outra configuração tem slug próprio (ex.: `lenovo-thinkstation-p520` e `lenovo-thinkstation-p520-gtx1080`).
@@ -178,7 +179,7 @@ Os textos dos emails e os passos do Make estão em `/mnt/project-files/emails-en
 | LG 32UP550-W 32″ 4K | `#pack-lg32` | `PACK-LG32` |
 | Lenovo ThinkVision T32p-20 32″ 4K (dock USB-C) | `#pack-t32p` | `PACK-T32P` |
 
-- Todas as caixas têm o mesmo formato resumido: imagem combinada, selo "Teclado e rato de oferta", resumo `pack-resumo` (Computador / Monitor / Oferta, a partir das descrições curtas das duas páginas), PVP de referência + Preço Black Friday e botão "Comprar o pack".
+- Todas as caixas têm o mesmo formato resumido: imagem combinada, selo "Teclado e rato de oferta", resumo `pack-resumo` (Computador / Monitor / Oferta, a partir das descrições curtas das duas páginas), PVP de referência + preço da campanha e botão "Comprar o pack".
 - Na página inicial, a categoria Packs tem uma lista por monitor (`.pack-lista`, entre os mesmos marcadores) com linhas `.pack-linha`: miniatura, nome do computador, "preço + monitor preço", referência riscada e preço do pack.
 - Cada pack tem uma imagem combinada (monitor atrás, computador à frente, fundo branco) em `img/packs/pack-<computador>-<monitor>.jpg` (1200×900) e miniatura em `img/packs/mini/` (240×180).
 
@@ -272,11 +273,11 @@ Material ligado ao site que vive na pasta do projeto (`/mnt/project-files/`), n�
 - O texto do hero da página inicial ainda diz "São 136 combinações", mas a categoria Packs já tem 152.
 - O PrestaShop antigo: se for para manter, passa para um subdomínio (ex.: `loja.pcinfor.pt`) ou fica em modo de manutenção.
 - Confirmar com o contabilista se os seminovos estão no regime da margem (afeta o IVA, não o site).
-- Os portes grátis e a campanha Black Friday estão escritos até 31 de dezembro de 2026: em janeiro é preciso rever a faixa, o banner, as páginas e as condições.
+- A campanha Ano Novo 2027 e os portes grátis estão escritos até 31 de janeiro de 2027: em fevereiro é preciso rever a faixa, o banner, o vídeo, o selo "Preço Ano Novo", as páginas ("até 31 de janeiro") e as condições.
 
 ## 14. Decoração de Natal
 
-- `natal.js` (ligado no `<head>` de todas as páginas, logo a seguir ao `style.css`) põe a classe `natal` no `<html>` entre 1 de dezembro e 6 de janeiro. Fora dessas datas não faz nada e o site volta ao normal sozinho.
+- `natal.js` (ligado no `<head>` de todas as páginas, logo a seguir ao `style.css`) põe a classe `natal` no `<html>` entre 1 de dezembro e 6 de janeiro. Fora dessas datas não faz nada e o site volta ao normal sozinho. Desde 1/1/2027 está com `NATAL_LIGADO = false` (campanha de janeiro).
 - Com a classe ativa: faixa do topo vermelha com o selo verde "🎄 Natal" e "preços Black Friday", fio de luzes a piscar por baixo, e neve a cair por cima da página (menos flocos no telemóvel; desligada para quem pediu menos animações no sistema).
 - Os estilos estão em `style.css`, entre `NATAL:INICIO` e `NATAL:FIM`. Para desligar antes do tempo, pôr `NATAL_LIGADO = false` em `natal.js`.
 - Página nova: acrescentar `<script src=".../natal.js"></script>` a seguir ao `style.css`, com o caminho relativo certo.

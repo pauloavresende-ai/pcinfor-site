@@ -2,7 +2,7 @@
    Liga-se sozinha de 1 de dezembro a 6 de janeiro e desliga-se depois.
    Para desligar antes, mudar NATAL_LIGADO para false. */
 (function () {
-  var NATAL_LIGADO = true;
+  var NATAL_LIGADO = false;
   var hoje = new Date(), mes = hoje.getMonth(), dia = hoje.getDate();
   var epoca = mes === 11 || (mes === 0 && dia <= 6);
   if (!NATAL_LIGADO || !epoca) return;
