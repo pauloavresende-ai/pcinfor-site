@@ -20,7 +20,7 @@ Este ficheiro é o contexto do site: como foi feito, como está organizado e tud
 12. [Fora do repositório](#12-fora-do-repositório)
 13. [Pontos em aberto](#13-pontos-em-aberto)
 14. [Decoração de Natal](#14-decoração-de-natal)
-15. [Ana Carolina, a cara virtual](#15-ana-carolina-a-cara-virtual)
+15. [Luna, a cara virtual](#15-luna-a-cara-virtual)
 
 ---
 
@@ -283,12 +283,12 @@ Material ligado ao site que vive na pasta do projeto (`/mnt/project-files/`), n�
 - Os estilos estão em `style.css`, entre `NATAL:INICIO` e `NATAL:FIM`. Para desligar antes do tempo, pôr `NATAL_LIGADO = false` em `natal.js`.
 - Página nova: acrescentar `<script src=".../natal.js"></script>` a seguir ao `style.css`, com o caminho relativo certo.
 
-## 15. Ana Carolina, a cara virtual
+## 15. Luna, a cara virtual
 
-- A Ana Carolina é a personagem virtual da PCinfor, criada com IA no HeyGen (visual de 26 anos no site). Contexto, biografia, guião e regras de comunicação: `/mnt/project-files/ana-carolina/`.
-- Na página inicial tem uma secção própria (`section#ana-carolina`, entre `ANA-CAROLINA:INICIO` e `ANA-CAROLINA:FIM`), a seguir ao banner da campanha e antes dos equipamentos: vídeo de apresentação à esquerda (com controlos, sem tocar sozinho), selo "Personagem virtual · criada com IA", texto de apresentação, nota "Quem lhe responde é a equipa real da PCinfor", botões "Ver equipamentos" e WhatsApp, e a transcrição do vídeo num `details`.
-- **A secção fica escondida (`hidden`) enquanto não existir o vídeo.** Um pequeno script pede `video/ana-carolina-apresentacao.mp4` ao servidor e só mostra a secção se o ficheiro existir. Para a pôr no ar basta juntar ao repositório:
-  - `video/ana-carolina-apresentacao.mp4` (16:9, 1280×720 ou 1920×1080, H.264, com som; idealmente menos de 10 MB);
-  - `video/ana-carolina-apresentacao.jpg` (imagem de capa com o mesmo tamanho, por exemplo a primeira frase dela).
+- A Luna é a personagem virtual da PCinfor, criada com IA no HeyGen (visual de 26 anos no site). Contexto, biografia, guião e regras de comunicação: `/mnt/project-files/ana-carolina/`.
+- Na página inicial tem uma secção própria (`section#luna`, entre `LUNA:INICIO` e `LUNA:FIM`), a seguir ao banner da campanha e antes dos equipamentos: vídeo de apresentação à esquerda (com controlos, sem tocar sozinho), selo "Personagem virtual · criada com IA", texto de apresentação, nota "Quem lhe responde é a equipa real da PCinfor", botões "Ver equipamentos" e WhatsApp, e a transcrição do vídeo num `details`.
+- **A secção fica escondida (`hidden`) enquanto não existir o vídeo.** Um pequeno script pede `video/luna-apresentacao.mp4` ao servidor e só mostra a secção se o ficheiro existir. Para a pôr no ar basta juntar ao repositório:
+  - `video/luna-apresentacao.mp4` (16:9, 1280×720 ou 1920×1080, H.264, com som; idealmente menos de 10 MB);
+  - `video/luna-apresentacao.jpg` (imagem de capa com o mesmo tamanho, por exemplo a primeira frase dela).
 - Se o texto do vídeo final mudar, atualizar a transcrição na secção. No site usa-se "seminovo" (nunca "recondicionado"), também no que ela diz.
 
