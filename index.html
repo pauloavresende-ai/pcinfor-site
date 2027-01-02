@@ -96,6 +96,37 @@
   </div>
 </section>
 
+<!-- LUNA:INICIO · Fica escondida até existir video/luna-apresentacao.mp4 -->
+<section class="luna" id="luna" aria-labelledby="ana-titulo" hidden>
+  <div class="wrap">
+    <div class="ana-video">
+      <video controls playsinline preload="metadata" poster="video/luna-apresentacao.jpg" width="1280" height="720" aria-label="Vídeo de apresentação da Luna, a personagem virtual da PCinfor, criada com inteligência artificial">
+        <source src="video/luna-apresentacao.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="ana-texto">
+      <span class="ana-selo">Personagem virtual · criada com IA</span>
+      <h2 id="ana-titulo">Olá! Daqui Luna,<br><span>dos ecrãs da PCinfor.</span></h2>
+      <p>Sou a cara virtual da loja, criada com inteligência artificial pela equipa da PL Resende. Vivo entre portáteis, tinteiros e computadores com uma segunda vida, mas nunca saí daqui. Por isso conto consigo: mostre-me o que precisa e eu digo-lhe qual é o equipamento certo.</p>
+      <p class="ana-nota">A Luna não é uma pessoa e nunca o esconde. Quem lhe responde é a equipa real da PCinfor.</p>
+      <div class="botoes">
+        <a class="btn btn-comprar" href="#equipamentos">Ver equipamentos</a>
+        <a class="btn btn-whats" href="https://wa.me/351963401241?text=Ol%C3%A1%21%20Vi%20o%20v%C3%ADdeo%20da%20Luna%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/></svg>Dúvidas? WhatsApp</a>
+      </div>
+      <details class="ana-transcricao">
+        <summary>Ler o que a Luna diz no vídeo</summary>
+        <p>Olá! Daqui Luna, dos ecrãs da PCinfor. Sou a cara virtual da loja, criada com inteligência artificial.</p>
+        <p>Aqui encontra portáteis e computadores seminovos, testados e prontos a usar, por muito menos do que um novo. Um seminovo é como um bom livro em segunda mão: já provou que é bom.</p>
+        <p>Também temos tinteiros e toners. Diga-me a marca da sua impressora, que eu digo-lhe o tinteiro certo. E se o seu computador ou a sua impressora avariar, traga-o à loja. A equipa trata disso.</p>
+        <p>Eu nunca saí daqui, por isso conto consigo: mostre-me o que precisa. Veja tudo em pcinfor.pt ou fale connosco pelo WhatsApp, 963 401 241. Até já!</p>
+      </details>
+    </div>
+  </div>
+  <script>(function(){var s=document.getElementById('luna');if(!s||!window.fetch)return;var src=s.querySelector('source').getAttribute('src');fetch(src,{method:'HEAD'}).then(function(r){if(r.ok)s.hidden=false;}).catch(function(){});})();</script>
+</section>
+<!-- LUNA:FIM -->
+
 <section class="seccao" id="equipamentos">
   <div class="wrap">
     <div class="seccao-titulo">
